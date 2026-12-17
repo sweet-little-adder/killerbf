@@ -34,6 +34,8 @@ const Button = styled.button`
 
 const heart = "M48 73C45 73 41 70 36 66C25 57 12 44 12 29C12 14 29 8 40 16C44 19 46 22 48 22C50 22 52 19 56 16C67 8 84 14 84 29C84 44 71 57 60 66C55 70 51 73 48 73Z";
 
+const roundedBase = "M12 29C11.5 35 12 42 16 49C21 59 29 68 37 75C41.5 79 44.5 82 48 82C51.5 82 54.5 79 59 75C67 68 75 59 80 49C84 42 84.5 35 84 29C79 20 65 21 48 30C31 21 17 20 12 29Z";
+
 function Heart() {
   return (
     <Button type="button" aria-label="Heart">
@@ -44,14 +46,14 @@ function Heart() {
             <stop offset=".38" stopColor="#A2E5F7" />
             <stop offset="1" stopColor="#8ad4ea" />
           </linearGradient>
-          <linearGradient id="heart-edge" x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#7fc6dd" />
-            <stop offset="1" stopColor="#4c89a3" />
+          <linearGradient id="heart-edge" x1="0" y1="34" x2="0" y2="82" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#a5e1ee" />
+            <stop offset=".59" stopColor="#89cadf" />
+            <stop offset=".86" stopColor="#72b4cc" />
+            <stop offset="1" stopColor="#5c97af" />
           </linearGradient>
         </defs>
-        {[9, 6, 3].map(offset => (
-          <path key={offset} d={heart} transform={`translate(0 ${offset})`} fill="url(#heart-edge)" />
-        ))}
+        <path d={roundedBase} fill="url(#heart-edge)" stroke="url(#heart-edge)" strokeWidth=".8" strokeLinejoin="round" />
         <path d={heart} fill="url(#heart-face)" stroke="#dcfaff" strokeOpacity=".72" strokeWidth=".85" strokeLinejoin="round" />
       </svg>
     </Button>
