@@ -1,22 +1,62 @@
 import "./App.css";
 import styled from "styled-components";
-import { useState } from "react";
 
 const Button = styled.button`
-  background: transparent;
-  border-radius: 999px;
-  border: 0.01em solid #A2E5F7;
-  color: #A2E5F7;
-  margin: 0 1em;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: clamp(62px, 13dvh, 102px);
+  aspect-ratio: 1;
+  border: 0;
   padding: 0;
-  width: 3.25em;
-  height: 3.25em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: times;
-   user-select: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 22%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 7px 6px #0009) drop-shadow(0 0 8px #a2e5f74d);
+    transition: filter .18s ease, transform .18s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover svg { filter: drop-shadow(0 7px 7px #0009) drop-shadow(0 0 11px #a2e5f775); }
+  }
+
+  &:active svg { transform: translateY(3px); }
+  &:focus-visible { outline: 1px solid #A2E5F7; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { svg { transition: none; } }
 `;
+
+const heart = "M48 73C43 67 12 48 12 29C12 13 31 7 43 19L48 24L53 19C65 7 84 13 84 29C84 48 53 67 48 73Z";
+
+function Heart() {
+  return (
+    <Button type="button" aria-label="Heart">
+      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="heart-face" x1=".18" y1="0" x2=".86" y2="1">
+            <stop stopColor="#e0faff" />
+            <stop offset=".38" stopColor="#A2E5F7" />
+            <stop offset="1" stopColor="#8ad4ea" />
+          </linearGradient>
+          <linearGradient id="heart-edge" x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#7fc6dd" />
+            <stop offset="1" stopColor="#407d98" />
+          </linearGradient>
+        </defs>
+        {[9, 6, 3].map(offset => (
+          <path key={offset} d={heart} transform={`translate(0 ${offset})`} fill="url(#heart-edge)" />
+        ))}
+        <path d={heart} fill="url(#heart-face)" stroke="#dcfaff" strokeOpacity=".72" strokeWidth=".95" />
+      </svg>
+    </Button>
+  );
+}
 
 //function HeaderMenu() {
 // <HeaderMenu>Home Story Gallery Roadmap Artist</HeaderMenu>;
@@ -30,54 +70,57 @@ const Button = styled.button`
 // gf disappeared after years of psychologcal abuse by family, 
 // gf finds bfs to help her cope.
 //choose weapon
-const PoemButton = styled.button`
-  background: transparent;
-  border-radius: 999px;
-  border: 0.01em solid #A2E5F7;
-  color: #A2E5F7;
-  padding: 12px 26px;
-  font-size: 16px;
-  font-style: italic;
-  font-family: inherit;
-  user-select: none;
-  cursor: pointer;
-  &:hover {
-    background: #A2E5F7;
-    color: #202829;
+const Screen = styled.div`
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  background: #000;
+  overflow: clip;
+  padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+
+  > .App-header {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .book-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 16px);
+    color: #A2E5F7;
+    font-size: clamp(22px, min(16.2vw, 25dvh), 120px);
+    line-height: 1.13;
+    margin: clamp(8px, 4.5dvh, 30px) 0;
+    white-space: nowrap;
+  }
+
+  .book-title > small {
+    font-size: clamp(11px, 3.6vw, 16px);
+    margin-top: .32em;
+  }
+
+  @media (max-height: 330px) {
+    > .App-header { font-size: 14px; }
   }
 `;
 
-function DailyPoem() {
-  const [on, setOn] = useState(false);
-  return (
-    <section style={{ position: "relative", zIndex: 20, background: "#000", margin: "0 auto", padding: "0 28px 96px", maxWidth: 420, textAlign: "center", fontFamily: "Georgia, 'Times New Roman', serif" }}>
-      <div style={{ fontSize: 17, color: "#A2E5F7", fontStyle: "italic" }}>a poem every day ☾</div>
-      <PoemButton onClick={() => setOn(true)} style={{ marginTop: 14 }}>{on ? "coming soon ☾" : "turn on daily poem"}</PoemButton>
-      <small style={{ display: "block", marginTop: 12, color: "#5f7a84", fontSize: 12, lineHeight: 1.5 }}>
-        on iPhone: Add to Home Screen first, then allow notifications.<br />
-        daily poem notifications are being set up - not live yet.
-      </small>
-    </section>
-  );
-}
-
 function App() {
   return (
-    <div className="App transition-all select-none" style={{ backgroundColor: "#000", minHeight: "100vh" }}>
+    <Screen className="App transition-all select-none">
       <header className="App-header relative z-50 bg-[#000]/20">
         {/* <img src={john} style={{ width: "28vw", position:"absolute", top:"5rem" }}/> */}
         <div className="transition-all cursor-default hover:drop-shadow-[0_0px_8px_rgba(299,299,299,0.8)]">☁︎ ✦ ☾ </div> 
 <div className="transition-all hover:drop-shadow-[0_0px_8px_rgba(299,299,299,0.8)] cursor-default">𝒴𝑜𝓊 𝒶𝓇𝑒 𝓈𝑜 𝒷𝑒𝒶𝓊𝓉𝒾𝒻𝓊𝓁 ༄࿔✧･ﾟ.· 𓃴</div>
         {/* <img src={logo}  className="App-logo" alt="logo" /> */}
         
-        <div className="flex my-6 text-[80px] md:text-[120px] text-[#A2E5F7] cursor-default transition-all hover:drop-shadow-[0_0px_16px_rgba(162,229,247,0.3)]">𝙆𝙄𝙇𝙇𝙀𝙍𝘽𝙁 <div className="text-[16px] translate-x-[1rem] translate-y-[1rem]">ⓒ</div></div>
+        <div className="book-title cursor-default transition-all hover:drop-shadow-[0_0px_16px_rgba(162,229,247,0.3)]">𝙆𝙄𝙇𝙇𝙀𝙍𝘽𝙁<small>ⓒ</small></div>
         {/* <u>Please dont kill me</u> */}
-        <div className="flex"><Button className="transition-all hover:bg-[#A2E5F7] hover:text-[#202829] hover:drop-shadow-[0_0px_20px_rgba(299,299,299,0.25)]"> ♡ </Button>
-        {/* <Button className="transition-all hover:drop-shadow-[0_0px_20px_rgba(299,299,299,0.25)] hover:bg-[#A2E5F7] hover:text-[#202829]">𝘠𝘦𝘴𝘴! ➡️</Button> */}
-        </div>
+        <Heart />
       </header>
-      <DailyPoem />
-    </div>
+    </Screen>
   );
 }
 
