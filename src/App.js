@@ -32,7 +32,7 @@ const Button = styled.button`
   @media (prefers-reduced-motion: reduce) { svg { transition: none; } }
 `;
 
-const heart = "M48 73C43 67 12 48 12 29C12 13 31 7 43 19L48 24L53 19C65 7 84 13 84 29C84 48 53 67 48 73Z";
+const heart = "M48 73C45 73 41 70 36 66C25 57 12 44 12 29C12 14 29 8 40 16C44 19 46 22 48 22C50 22 52 19 56 16C67 8 84 14 84 29C84 44 71 57 60 66C55 70 51 73 48 73Z";
 
 function Heart() {
   return (
@@ -46,13 +46,13 @@ function Heart() {
           </linearGradient>
           <linearGradient id="heart-edge" x1="0" y1="0" x2="0" y2="1">
             <stop stopColor="#7fc6dd" />
-            <stop offset="1" stopColor="#407d98" />
+            <stop offset="1" stopColor="#4c89a3" />
           </linearGradient>
         </defs>
         {[9, 6, 3].map(offset => (
           <path key={offset} d={heart} transform={`translate(0 ${offset})`} fill="url(#heart-edge)" />
         ))}
-        <path d={heart} fill="url(#heart-face)" stroke="#dcfaff" strokeOpacity=".72" strokeWidth=".95" />
+        <path d={heart} fill="url(#heart-face)" stroke="#dcfaff" strokeOpacity=".72" strokeWidth=".85" strokeLinejoin="round" />
       </svg>
     </Button>
   );
